@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Midnight List</title>
+</head>
+<body>
+
+<h1>Midnight List | ☕</h1>
+<div th:if="${#lists.isEmpty(toDoTasks)}">
+    No tasks to display
+</div>
+<div th:if="${#lists.size(toDoTasks) >  0}">
+    <ul>
+        <li th:each="task : ${toDoTasks}">
+            <span th:text="${task.completed ? '[✓]' : '[ ]'}"></span>
+            <span th:text="${task.description}"></span>
+        </li>
+    </ul>
+</div>
+</body>
+</html>
