@@ -24,7 +24,7 @@ public class UserService {
     public record Registration(
         @NotBlank @Size(min = 3, max = 50) String username,
         @NotBlank @Email String email,
-        @NotBlank @Size(min = 6, max = 200) String password,
+        @NotBlank @Size(min = 6, max = 120) String password,
         Long discordId
     ) {}
 
@@ -46,6 +46,26 @@ public class UserService {
 
     public Optional<UserAccount> findByEmail(String email) {
         return userRepo.findByEmail(email);
+    }
+
+    public Optional<UserAccount> findByUsername(String username) {
+        return userRepo.findByUsername(username);
+    }
+
+    public Optional<UserAccount> findById(Long id) {
+        return userRepo.findById(id);
+    }
+
+    public Optional<UserAccount> findByDiscordId(Long id) {
+        return userRepo.findByDiscordId(id);
+    }
+
+    public void update(UserAccount validUser) {
+        userRepo.save(validUser);
+    }
+
+    public boolean isValidPassword(String password, String passwordHash) {
+        return passwordEncoder.matches(password, passwordHash);
     }
 
     public UserAccount requireCurrentUser() {

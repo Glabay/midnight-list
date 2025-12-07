@@ -8,6 +8,9 @@ import org.jspecify.annotations.NullMarked;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Collection;
+import java.util.List;
+
 /**
  * @author Glabay | Glabay-Studios
  * @project midnight_list
@@ -20,6 +23,12 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/api/todos")
 public class TodoApiController {
     private final ToDoService toDoService;
+
+    @GetMapping()
+    public ResponseEntity<Collection<ToDoItemDto>> getAllToDoItemsForUser(@RequestParam("discordId") Long discordId) {
+        var userTodos = toDoService.findAllByDiscordId(discordId);
+        return ResponseEntity.ok(userTodos);
+    }
 
     @PostMapping()
     public ResponseEntity<ToDoItemDto> createToDoItem(@RequestBody TodoDescription description) {

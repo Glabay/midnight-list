@@ -21,6 +21,14 @@ public class ToDoService {
     private final ToDoItemRepository toDoItemRepository;
     private final UserService userService;
 
+    public Collection<ToDoItemDto> findAllByDiscordId(Long discordId) {
+        var user = userService.findByDiscordId(discordId);
+        return toDoItemRepository.findAllByUser_DiscordIdOrderByCreatedDateDesc(discordId)
+            .stream()
+            .map(this::convertToDto)
+            .toList();
+    }
+
     public Collection<ToDoItemDto> getAllToDoItems() {
         var user = userService.requireCurrentUser();
         return toDoItemRepository.findAllByUser_IdOrderByCreatedDateDesc(user.getId())
