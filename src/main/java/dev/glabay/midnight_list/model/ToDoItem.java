@@ -26,4 +26,8 @@ public class ToDoItem {
     private LocalDateTime createdDate;
     private LocalDateTime completedDate;
     private LocalDateTime lastModifiedDate;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_id")
+    private UserAccount user;
 }

@@ -3,4 +3,10 @@ package dev.glabay.midnight_list.repo;
 import dev.glabay.midnight_list.model.ToDoItem;
 import org.springframework.data.jpa.repository.JpaRepository;
 
-public interface ToDoItemRepository extends JpaRepository<ToDoItem, Long> {}
+import java.util.Collection;
+import java.util.Optional;
+
+public interface ToDoItemRepository extends JpaRepository<ToDoItem, Long> {
+    Collection<ToDoItem> findAllByUser_IdOrderByCreatedDateDesc(Long userId);
+    Optional<ToDoItem> findByIdAndUser_Id(Long id, Long userId);
+}

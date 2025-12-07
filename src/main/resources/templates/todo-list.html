@@ -1,22 +1,58 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Midnight List</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <meta name="_csrf" th:content="${_csrf.token}" />
+    <meta name="_csrf_header" th:content="${_csrf.headerName}" />
 </head>
 <body>
 
-<h1>Midnight List | ☕</h1>
-<div th:if="${#lists.isEmpty(toDoTasks)}">
-    No tasks to display
+<div th:replace="~{fragments/header :: siteHeader}"></div>
+
+<div class="container">
+    <h1>🌙 Midnight List</h1>
+
+    <div class="notepad">
+        <div sec:authorize="isAuthenticated()">
+            <div class="add-task-section">
+                <input type="text" id="newTaskInput" placeholder="Add a new task...">
+                <button id="addTaskBtn" class="btn btn-add">+ Add Task</button>
+            </div>
+        </div>
+        <div class="auth-hint" sec:authorize="!isAuthenticated()">
+            <p>Please <a th:href="@{/login}">login</a> or <a th:href="@{/register}">register</a> to manage your tasks.</p>
+        </div>
+
+        <ul id="taskList">
+            <li th:each="task : ${toDoTasks}"
+                class="task-item"
+                th:classappend="${task.completed ? 'completed' : ''}">
+                <input type="checkbox"
+                       class="task-checkbox"
+                       th:checked="${task.completed}"
+                       th:data-task-id="${task.id}">
+                <div class="task-content">
+                    <span class="task-description" th:text="${task.description}"></span>
+                    <div class="task-actions">
+                        <button class="btn-edit" th:data-task-id="${task.id}" title="Edit">✏️</button>
+                        <button class="btn btn-delete" th:data-task-id="${task.id}">Delete</button>
+                    </div>
+                </div>
+                <div class="task-dates" th:if="${task.createdDate}">
+                    Created: <span th:text="${#temporals.format(task.createdDate, 'yyyy-MM-dd HH:mm')}"></span>
+                </div>
+            </li>
+            <li th:if="${#lists.isEmpty(toDoTasks)}" class="empty-state" sec:authorize="isAuthenticated()">
+                No tasks yet. Add one above to get started! ✨
+            </li>
+        </ul>
+    </div>
 </div>
-<div th:if="${#lists.size(toDoTasks) >  0}">
-    <ul>
-        <li th:each="task : ${toDoTasks}">
-            <span th:text="${task.completed ? '[✓]' : '[ ]'}"></span>
-            <span th:text="${task.description}"></span>
-        </li>
-    </ul>
-</div>
+
+<script th:src="@{/js/app.js}"></script>
+
 </body>
 </html>
